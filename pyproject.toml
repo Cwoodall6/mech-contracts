@@ -1,0 +1,25 @@
+[project]
+name = "mech-contracts"
+version = "0.1.0"
+description = "Shared manifest, artifact, project, and runner contracts for mechatronics agents"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+  "build123d>=0.10,<0.11",
+  "pydantic>=2.5",
+  "typer>=0.12",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["mech_contracts*", "shared*", "orchestrator*"]
+
+[tool.pytest.ini_options]
+testpaths = ["shared/tests"]
+
